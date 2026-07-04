@@ -1,0 +1,11 @@
+node_modules/
+dist/
+dist-electron/
+plugin-build/
+*.exe
+*.dll
+*.pak
+*.bin
+*.dat
+locales/
+resources/

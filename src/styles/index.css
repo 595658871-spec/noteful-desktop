@@ -1,0 +1,63 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html, body, #root {
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Scrollbar ──────────────────────── */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: #1a1a2e;
+}
+::-webkit-scrollbar-thumb {
+  background: #3a3a5e;
+  border-radius: 3px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #5a5a7e;
+}
+
+/* ── Toolbar buttons ──────────────── */
+.tool-btn {
+  @apply flex flex-col items-center justify-center p-2 rounded-lg text-gray-300
+         hover:bg-white/10 transition-colors cursor-pointer select-none;
+  min-width: 52px;
+  gap: 2px;
+}
+.tool-btn.active {
+  @apply bg-white/15 text-white;
+}
+.tool-btn span {
+  @apply text-[10px] leading-tight;
+}
+
+/* ── PDF Text Layer (invisible but selectable, like Noteful) ─── */
+.textLayer {
+  position: absolute !important;
+  left: 0; top: 0; right: 0; bottom: 0;
+  overflow: hidden;
+  line-height: 1.0;
+}
+.textLayer > span,
+.textLayer > div,
+.textLayer span {
+  color: transparent !important;
+  position: absolute;
+  white-space: pre;
+  cursor: text;
+  transform-origin: 0 0;
+}
+.textLayer ::selection {
+  background: rgba(0, 120, 215, 0.4) !important;
+}
+.textLayer ::-moz-selection {
+  background: rgba(0, 120, 215, 0.4) !important;
+}
